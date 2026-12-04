@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import ThemePicker from "../components/ThemePicker";
 import styles from "./resume.module.css";
 
@@ -79,7 +80,7 @@ export default function ResumeSidebar({ sections }: { sections: Section[] }) {
                 <a href="mailto:hey@yuntae.in">hey@yuntae.in</a>
             </div>
 
-            <a className={styles.backLink} href="/">← 메인 페이지로 돌아가기</a>
+            <Link className={styles.backLink} href="/">← 메인 페이지로 돌아가기</Link>
         </aside>
     );
 }

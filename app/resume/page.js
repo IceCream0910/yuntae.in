@@ -133,7 +133,7 @@ export default function ResumePage() {
               );
             })}
           </div>
-          <a className={styles.moreLink} href="/projects">모든 프로젝트 보기 →</a>
+          <Link className={styles.moreLink} href="/projects">모든 프로젝트 보기 →</Link>
         </section>
 
         <section id="skills" className={styles.section}>
@@ -176,3 +176,4 @@ export default function ResumePage() {
     </div>
   );
 }
+import Link from "next/link";

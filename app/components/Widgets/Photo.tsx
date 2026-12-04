@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { Skeleton, SkeletonBox } from "skullet/react";
 import Stack from "../Stack";
 
 export default function Photo() {
     const [images, setImages] = useState<string[]>([]);
-    const [status, setStatus] = useState("사진을 불러오는 중입니다.");
+    const [status, setStatus] = useState<string | null>(null);
     const stackArea = useRef<HTMLDivElement>(null);
     const [side, setSide] = useState<number | null>(null);
     const reduce = useReducedMotion();
@@ -61,17 +62,24 @@ export default function Photo() {
                 </div>
                 <a href="https://photo.yuntae.in" target="_blank" rel="noreferrer" className="widget-icon-button" aria-label="사진 갤러리 열기">↗</a></div>
             <div ref={stackArea} className="relative mt-8 min-h-0 flex-1">
-                {status && <p role="status" className="widget-muted text-xs">{status}</p>}
-                <div className="absolute left-0 top-0">
-                {side !== null && images.length > 0 && <Stack
-                    randomRotation={!reduce}
-                    sensitivity={Math.min(180, side * .5)}
-                    sendToBackOnClick
-                    cardDimensions={{ width: side, height: side }}
-                    cardsData={images.map((img, id) => ({ id, img }))}
-                    onChange={() => { }}
-                />}
-                </div>
+                {status === null && <p role="status" className="sr-only">사진을 불러오는 중입니다.</p>}
+                <Skeleton
+                    className="widget-skeleton h-full"
+                    loading={status === null}
+                    skeleton={<SkeletonBox width="100%" height="100%" radius="16px" />}
+                >
+                    {status && <p role="status" className="widget-muted text-xs">{status}</p>}
+                    <div className="absolute left-0 top-0">
+                        {side !== null && images.length > 0 && <Stack
+                            randomRotation={!reduce}
+                            sensitivity={Math.min(180, side * .5)}
+                            sendToBackOnClick
+                            cardDimensions={{ width: side, height: side }}
+                            cardsData={images.map((img, id) => ({ id, img }))}
+                            onChange={() => { }}
+                        />}
+                    </div>
+                </Skeleton>
             </div>
         </div>
     );

@@ -5,7 +5,7 @@ export async function GET() {
         const base = "https://llmusage.yuntae.in/api/v1/usage";
         const responses = await Promise.all([
             fetch(`${base}/daily?days=7&tz=Asia%2FSeoul`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10000) }),
-            fetch(`${base}?days=3660&tz=Asia%2FSeoul`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10000) }),
+            fetch(`${base}?days=30&tz=Asia%2FSeoul`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10000) }),
         ]);
         if (responses.some(response => !response.ok)) throw new Error("Usage API failed");
         const [daily, total] = await Promise.all(responses.map(response => response.json()));

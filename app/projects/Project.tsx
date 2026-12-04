@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import IonIcon from "@reacticons/ionicons";
 import LazyImage from "../components/LazyImage";
+import { Skeleton, SkeletonBox } from "skullet/react";
 import ProjectScreenshots from "./ProjectScreenshots";
 
 function getPlaceholderUrl(src?: string) {
@@ -213,29 +214,30 @@ export default function Project({ project, showFeatured }: { project: ProjectDat
                                         <span className="text-xs font-bold uppercase tracking-widest opacity-40">Story</span>
                                         <h2 className="mb-4 text-xl font-bold">프로젝트 상세</h2>
                                         <div className="relative min-h-[620px] overflow-hidden">
-                                            <AnimatePresence>
-                                                {!isIframeLoaded && (
-                                                    <motion.div
-                                                        className="pointer-events-none absolute inset-0 z-10 bg-[var(--background)] p-6"
-                                                        aria-hidden="true"
-                                                        exit={{ opacity: 0 }}
-                                                        transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
-                                                    >
-                                                        <div className="motion-safe:animate-pulse">
-                                                            <div className="h-6 w-2/5 rounded-full bg-black/[0.07] dark:bg-white/10" />
+                                            {!isIframeLoaded && <p role="status" className="sr-only">프로젝트 상세 글을 불러오는 중…</p>}
+                                            <div className="pointer-events-none absolute inset-0 z-10">
+                                                <Skeleton
+                                                    loading={!isIframeLoaded}
+                                                    skeleton={
+                                                        <div className="bg-[var(--background)] p-6">
+                                                            <SkeletonBox width="40%" height={24} />
                                                             <div className="mt-7 space-y-3">
-                                                                <div className="h-3 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08]" />
-                                                                <div className="h-3 w-11/12 rounded-full bg-black/[0.06] dark:bg-white/[0.08]" />
-                                                                <div className="h-3 w-4/5 rounded-full bg-black/[0.06] dark:bg-white/[0.08]" />
+                                                                <SkeletonBox width="100%" height={12} />
+                                                                <SkeletonBox width="92%" height={12} />
+                                                                <SkeletonBox width="80%" height={12} />
                                                             </div>
-                                                            <div className="mt-10 aspect-video w-full rounded-xl bg-black/[0.055] dark:bg-white/[0.07]" />
+                                                            <SkeletonBox width="100%" className="mt-10 aspect-video" radius="12px" />
                                                         </div>
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
+                                                    }
+                                                >
+                                                    {null}
+                                                </Skeleton>
+                                            </div>
                                             {isModalExpanded && (
                                                 <iframe
                                                     src={blogPostUrl}
+                                                    tabIndex={isIframeLoaded ? undefined : -1}
+                                                    aria-hidden={!isIframeLoaded || undefined}
                                                     className={`w-full border-0 motion-safe:transition-opacity motion-safe:duration-300 ${isIframeLoaded ? "opacity-100" : "opacity-0"}`}
                                                     title={`${title} 상세 글`}
                                                     style={{ height: iframeHeight }}

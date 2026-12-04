@@ -1,5 +1,6 @@
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
+import SiteTransitions from "./components/SiteTransitions";
 
 export const metadata = {
   title: "Yun Taein | 윤태인",
@@ -32,7 +33,9 @@ export default function RootLayout({ children }) {
       <body
         className={`antialiased`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SiteTransitions>{children}</SiteTransitions>
+        </ThemeProvider>
       </body>
     </html>
   );

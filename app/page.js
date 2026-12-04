@@ -1,6 +1,5 @@
 "use client";
 import Card from "./components/Card";
-import NavBar from "./components/NavBar";
 import { useState } from "react";
 import Clock from "./components/Widgets/Clock";
 import Music from "./components/Widgets/Music";
@@ -40,7 +39,6 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <NavBar activeTab={0} />
       <main className="min-h-screen px-6 pb-24 relative">
         <div className="relative max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto pt-16">
           <header className="mb-3">

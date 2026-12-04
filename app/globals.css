@@ -32,6 +32,10 @@ body {
   background: var(--background);
 }
 
+body:has([role="dialog"][aria-modal="true"]) .site-nav {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .theme-picker-popup {
     --theme-picker-enter-offset: -4px;

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 const links = [
     {
         label: "GitHub",
@@ -27,7 +29,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
     return (
         <div className={`flex items-center gap-4 ${className}`} aria-label="외부 링크">
             {links.map((link) => (
-                <a
+                <Link
                     key={link.label}
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
@@ -37,7 +39,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
                     className="text-lg font-medium text-gray-500 underline decoration-dotted decoration-zinc-400 transition-colors hover:text-gray-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:decoration-zinc-600"
                 >
                     {link.label}
-                </a>
+                </Link>
             ))}
         </div>
     );
