@@ -63,14 +63,14 @@ const projectData = [
             { name: "Play Store", url: "https://play.google.com/store/apps/details?id=com.icecream.kwklasplus" },
             { name: "App Store", url: "https://apps.apple.com/kr/app/klas/id6820491776" },
             { name: "Website", url: "https://klasplus.yuntae.in" },
-            { name: "Github", url: "https://github.com/IceCream0910/kw-klas-plus" },
+            { name: "Github", url: "https://github.com/kw-open-source/kw-klas-plus" },
             { name: "Behance", url: "https://www.behance.net/gallery/244483723/KWU-KLAS-Rebuild-Project-UIUX-Designs" },
         ],
         info: [
             { name: "기간", value: "24.03. ~" },
             { name: "상태", value: "진행 중" },
             { name: "사용자", value: "4,500+" },
-            { name: "기여도", value: "개인" },
+            { name: "기여도", value: "메인테이너" },
         ],
         screenshots: [
             "https://play-lh.googleusercontent.com/W_q7oyiU3uDJsFnWbKf3Ojb8DfcwLhzr1UzDq-WHGBqWhrbUZGf3G9w4pdXMDBC4ssH5DeTQs1RWGxPadUbv=w5120-h2880-rw",
