@@ -73,21 +73,29 @@ body:has([role="dialog"][aria-modal="true"]) .site-nav {
   text-decoration-style: dotted;
 }
 
-.project-modal-scrollbar {
+/* SSGOI moves the shared elements inside their destination columns.
+   Let them cross the divider until the entry animation finishes. */
+@media (min-width: 1024px) {
+  main.project-scrollbar > .project-scrollbar:has([data-hero-enter-key][style*="will-change"]) {
+    overflow: visible;
+  }
+}
+
+.project-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
-.project-modal-scrollbar::-webkit-scrollbar {
+.project-scrollbar::-webkit-scrollbar {
   width: 10px;
 }
 
-.project-modal-scrollbar::-webkit-scrollbar-track {
+.project-scrollbar::-webkit-scrollbar-track {
   background: transparent;
   margin-block: 24px;
 }
 
-.project-modal-scrollbar::-webkit-scrollbar-thumb {
+.project-scrollbar::-webkit-scrollbar-thumb {
   min-height: 48px;
   border: 3px solid transparent;
   border-radius: 999px;
@@ -95,7 +103,7 @@ body:has([role="dialog"][aria-modal="true"]) .site-nav {
   background-clip: padding-box;
 }
 
-.project-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+.project-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
   background-clip: padding-box;
 }

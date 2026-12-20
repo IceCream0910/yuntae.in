@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useProjectList } from "./ProjectNavigation";
 import { AnimatePresence } from 'framer-motion';
 import projectData from "./data";
 import Project from "./Project";
@@ -12,7 +13,7 @@ const allProjects = [
 ];
 
 export default function ProjectsWrapper() {
-    const [selectedCategory, setSelectedCategory] = useState('All');
+    const { selectedCategory, setSelectedCategory, position } = useProjectList();
     const tabsRef = useRef(null);
     const [showLeftScroll, setShowLeftScroll] = useState(false);
     const [showRightScroll, setShowRightScroll] = useState(false);
@@ -33,6 +34,23 @@ export default function ProjectsWrapper() {
         const { scrollLeft, scrollWidth, clientWidth } = tabsRef.current;
         setShowLeftScroll(scrollLeft > 0);
         setShowRightScroll(scrollLeft < scrollWidth - clientWidth - 10);
+    };
+
+    useLayoutEffect(() => {
+        if (!position.current) return;
+        tabsRef.current.scrollLeft = position.current.tabs;
+        // SSGOI reapplies its scroll snapshot on the first frame, even with motion disabled.
+        const { top } = position.current;
+        const restore = () => window.scrollTo({ top, behavior: "instant" });
+        restore();
+        let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(restore);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [position]);
+
+    const rememberPosition = (slug) => {
+        position.current = { slug, top: window.scrollY, tabs: tabsRef.current.scrollLeft };
     };
 
     useEffect(() => {
@@ -83,6 +101,7 @@ export default function ProjectsWrapper() {
                     {categories.map(category => (
                         <button
                             key={category}
+                            aria-pressed={selectedCategory === category}
                             onClick={() => setSelectedCategory(category)}
                             className={`px-4 py-2 rounded-[20px] border-none cursor-pointer whitespace-nowrap transition-all duration-300 ease-in-out ${selectedCategory === category ? 'bg-gray-200 dark:bg-gray-800' : 'bg-zinc-50 dark:bg-zinc-900'
                                 } text-text`}
@@ -93,10 +112,10 @@ export default function ProjectsWrapper() {
                 </div>
             </div>
 
-            <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
-                <AnimatePresence mode="popLayout">
+            <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))]">
+                <AnimatePresence initial={false} mode="popLayout">
                     {visibleProjects.map((project) => (
-                        <Project key={project.title} project={project} showFeatured={isAll && project.featured} />
+                        <Project key={project.slug} rememberPosition={rememberPosition} project={project} showFeatured={isAll && project.featured} />
                     ))}
                 </AnimatePresence>
             </div>

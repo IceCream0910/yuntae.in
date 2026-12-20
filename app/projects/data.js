@@ -2,6 +2,7 @@
 
 /**
  * @typedef {Object} ProjectData
+ * @property {string} slug
  * @property {string} title
  * @property {string} summary
  * @property {string[]} categories
@@ -9,7 +10,7 @@
  * @property {boolean} [showOnResume] resume 페이지에서 보여지는 프로젝트 여부
  * @property {string} [thumbnail]
  * @property {string} [icon]
- * @property {string} [directLink] 입력 시 상세 modal 대신 외부 링크로 연결
+ * @property {string} [directLink] 상세 페이지 없이 외부 링크로 연결
  * @property {string} [blogPostUrl]
  * @property {{ name: string, url: string }[]} [links]
  * @property {{ name: string, value: string }[]} [info]
@@ -19,6 +20,7 @@
 /** @type {ProjectData[]} */
 const projectData = [
     {
+        slug: "muyaho",
         title: "무~야호~",
         summary: "세상의 모든 무도짤, 여기서 검색. AI 기반 자연어 짤 검색 서비스",
         categories: ["Web"],
@@ -36,6 +38,7 @@ const projectData = [
         ],
     },
     {
+        slug: "weekly-brief",
         title: "Weekly Brief",
         summary: "AI가 한 주 동안의 세상사를 요약해드립니다.",
         categories: ["Web"],
@@ -51,6 +54,7 @@ const projectData = [
         ],
     },
     {
+        slug: "klas-plus",
         title: "KLAS+",
         summary: "광운대학교 KLAS 앱의 UI/UX를 개선하여 만든 비공식 앱 프로젝트",
         categories: ["KWU", "App"],
@@ -82,6 +86,7 @@ const projectData = [
         ],
     },
     {
+        slug: "radio",
         title: "라디오",
         summary: "파편화된 라디오 앱 설치 없이 사용 가능한 인터넷 라디오 스트리밍 앱.",
         categories: ["App", "Web", "Extension"],
@@ -109,6 +114,7 @@ const projectData = [
         ],
     },
     {
+        slug: "lifelink",
         title: "LifeLink",
         summary: "응급실 뺑뺑이 문제 해결을 위한 응급 환자 이송 병원 탐색 솔루션",
         categories: ["KWU", "Web"],
@@ -128,6 +134,7 @@ const projectData = [
         ],
     },
     {
+        slug: "bibim-lang",
         title: "비빔랭",
         summary: "넷플릭스 시리즈 '흑백요리사'의 비빔대왕 밈에서 착안해 개발된 난해한 프로그래밍 언어",
         categories: ["etc."],
@@ -135,6 +142,7 @@ const projectData = [
         directLink: "https://bibim-docs.yuntae.in/",
     },
     {
+        slug: "aze-tone-converter",
         title: "아재 말투 변환기",
         summary: "텍스트를, 입력하면..~ 아재.말투로.. 변환해줍니다..^^",
         categories: ["Web"],
@@ -151,6 +159,7 @@ const projectData = [
         ],
     },
     {
+        slug: "now-listening",
         title: "Now Listening",
         summary: "제가 요즘 듣고 있는 음악을 함께 들어보세요.",
         categories: ["Web"],
@@ -166,6 +175,7 @@ const projectData = [
         ],
     },
     {
+        slug: "ssok",
         title: "쏙",
         summary: "성일고등학교의 급식, 시간표, 학사일정 등 정보를 한 눈에 볼 수 있는 서비스.",
         categories: ["App", "Web"],
@@ -195,6 +205,7 @@ const projectData = [
         ],
     },
     {
+        slug: "uniterview",
         title: "유니터뷰",
         summary: "AI를 이용해 대학 생기부 기반 면접 준비를 도와주는 사이트.",
         categories: ["Web"],
@@ -210,6 +221,7 @@ const projectData = [
         ],
     },
     {
+        slug: "0yak",
         title: "0yak",
         summary: "제20대 대통령 선거 후보별 공약 분석 사이트",
         categories: ["Web"],
@@ -226,6 +238,7 @@ const projectData = [
         ],
     },
     {
+        slug: "trex-runner",
         title: "T-REX Runner in Sidebar",
         summary: "Chrome 이스터에그인 공룡 게임을 리메이크해 웨일 사이드바에서 플레이할 수 있는 확장앱 ",
         categories: ["Extension"],
@@ -245,6 +258,7 @@ const projectData = [
         ],
     },
     {
+        slug: "google-keep",
         title: "Google Keep in Sidebar",
         summary: "Google Keep을 웨일 사이드바에 최적화된 UI로 사용할 수 있도록 한 확장앱",
         categories: ["Extension"],
@@ -264,6 +278,7 @@ const projectData = [
         ],
     },
     {
+        slug: "blockit",
         title: "Blockit",
         summary: "특정 사이트 접속 차단 기능을 제공하는 브라우저 확장앱",
         categories: ["Extension"],
@@ -282,6 +297,7 @@ const projectData = [
         ],
     },
     {
+        slug: "self-check",
         title: "자가진단 대신해드림",
         summary: "학교 코로나19 자가진단을 매일 자동으로 제출해주는 앱",
         categories: ["App"],
@@ -293,6 +309,7 @@ const projectData = [
         ],
     },
     {
+        slug: "coronacoc",
         title: "코로나콕",
         summary: "코로나19 현황과 정보를 시각화하여 보여주는 대시보드",
         categories: ["App", "Web"],
@@ -318,6 +335,7 @@ const projectData = [
         ],
     },
     {
+        slug: "square",
         title: "제곱해드림",
         summary: "큰 숫자의 거듭제곱을 세상 요란하게 계산해주는 앱",
         categories: ["App"],

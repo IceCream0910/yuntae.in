@@ -85,13 +85,13 @@ export default function ProjectScreenshots({ title, images, reducedMotion }: {
     };
 
     return (
-        <section className="mx-auto mt-10 max-w-4xl">
+        <section className="min-w-0">
             <div className="mb-4 flex items-end justify-between">
                 <div>
                     <span className="text-xs font-bold uppercase tracking-widest opacity-40">Screenshots</span>
                     <h2 className="text-xl font-bold">프로젝트 둘러보기</h2>
                 </div>
-                <div className="hidden gap-2 sm:flex">
+                <div className={images.length > 1 ? "hidden gap-2 sm:flex" : "hidden"}>
                     <button type="button" aria-label="이전 스크린샷" onClick={() => scroll(-1)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--secondary)]">
                         <IonIcon name="chevron-back" />
                     </button>
@@ -112,8 +112,6 @@ export default function ProjectScreenshots({ title, images, reducedMotion }: {
                 onLostPointerCapture={endDrag}
                 className="-mx-5 flex select-none gap-4 overflow-x-auto px-5 pb-3 scrollbar-none md:mx-0 md:px-0 [@media(any-pointer:fine)]:cursor-grab [@media(pointer:coarse)]:snap-x [@media(pointer:coarse)]:snap-mandatory data-[dragging=true]:cursor-grabbing data-[dragging=true]:snap-none"
             >
-                {/* The gallery only mounts in an open modal. Start image requests
-                    without relying on lazy loading inside the horizontal scroller. */}
                 {images.map((src, index) => (
                     <img
                         key={index}
