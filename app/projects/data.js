@@ -166,21 +166,6 @@ const projectData = [
         ],
     },
     {
-        title: "icecream-ui",
-        summary: "나만의 React UI 컴포넌트 라이브러리",
-        categories: ["Web"],
-        thumbnail: "https://camo.githubusercontent.com/8d23dbe1834be4c84c622c907348a961724fd9068cc366081d691ffb24f37a51/68747470733a2f2f692e696d6775722e636f6d2f656a4774707a642e706e67",
-        links: [
-            { name: "Website", url: "https://ui.yuntae.in/" },
-            { name: "Github", url: "https://github.com/IceCream0910/icecream-ui" },
-        ],
-        info: [
-            { name: "기간", value: "24.08." },
-            { name: "상태", value: "종료" },
-            { name: "기여도", value: "개인" },
-        ],
-    },
-    {
         title: "쏙",
         summary: "성일고등학교의 급식, 시간표, 학사일정 등 정보를 한 눈에 볼 수 있는 서비스.",
         categories: ["App", "Web"],

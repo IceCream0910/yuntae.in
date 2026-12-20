@@ -11,7 +11,6 @@ import Github from "./components/Widgets/Github";
 import LlmUsage from "./components/Widgets/LlmUsage";
 import Solvedac from "./components/Widgets/Solvedac";
 import SkillSet from "./components/Widgets/SkillSet";
-import Navy from "./components/Widgets/Navy";
 import History from "./components/Widgets/History";
 import { motion, MotionConfig } from "framer-motion";
 import "./components/Widgets/widgets.css";
@@ -34,7 +33,6 @@ export default function Home() {
     <Photo key="photo" />,
     <Quote key="quote" />,
     <Mbti key="mbti" />,
-    <Navy key="navy" />,
   ];
 
   return (
